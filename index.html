@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWIN EDITS | Profesyonel Video Edit Hizmetleri</title>
+<meta name="description" content="SWIN EDITS: TikTok, YouTube ve özel video montajları. Hayalindeki edit, profesyonel dokunuş!">
+<style>
+:root{--bg:#07040d;--bg2:#0f0820;--card:#140b27;--p:#a855f7;--p2:#7c3aed;--neon:#c084fc;--tx:#f3eaff;--mut:#a89cc2}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:90px 0;position:relative}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);text-align:center;margin-bottom:12px}
+h2 span,.grad{background:linear-gradient(90deg,#c084fc,#7c3aed,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--mut);margin-bottom:48px}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,4,13,.8);backdrop-filter:blur(12px);border-bottom:1px solid rgba(168,85,247,.2)}
+nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:900;font-size:1.35rem;letter-spacing:2px;color:#fff;text-shadow:0 0 8px var(--p),0 0 22px var(--p2)}
+.logo b{color:var(--neon)}
+.links{display:flex;gap:26px;align-items:center}
+.links a{color:var(--mut);font-size:.95rem;transition:.25s}
+.links a:hover{color:#fff;text-shadow:0 0 10px var(--p)}
+.burger{display:none;background:none;border:0;cursor:pointer;width:30px;height:22px;position:relative}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--neon);transition:.3s;box-shadow:0 0 6px var(--p)}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:10px}.burger i:nth-child(3){top:20px}
+.burger.open i:nth-child(1){top:10px;transform:rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){top:10px;transform:rotate(-45deg)}
+/* buttons */
+.btn{display:inline-block;padding:14px 32px;border-radius:50px;font-weight:700;border:0;cursor:pointer;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--p2),var(--p));box-shadow:0 0 18px rgba(168,85,247,.6),0 0 44px rgba(124,58,237,.35);transition:.3s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 26px var(--p),0 0 64px rgba(124,58,237,.6)}
+.btn.sm{padding:9px 22px;font-size:.88rem}
+.btn.ghost{background:transparent;border:1.5px solid var(--p);box-shadow:0 0 12px rgba(168,85,247,.4)}
+.pulse{animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 18px rgba(168,85,247,.6),0 0 44px rgba(124,58,237,.35)}50%{box-shadow:0 0 30px var(--p),0 0 74px rgba(124,58,237,.7)}}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;text-align:center;padding-top:90px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#2a0f55 0%,var(--bg) 65%)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 9s ease-in-out infinite}
+.o1{width:340px;height:340px;background:var(--p2);top:8%;left:-80px}
+.o2{width:300px;height:300px;background:#c026d3;bottom:5%;right:-60px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(168,85,247,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.08) 1px,transparent 1px);background-size:50px 50px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%)}
+.hero .wrap{position:relative;z-index:2}
+.tag{display:inline-block;padding:6px 18px;border:1px solid rgba(168,85,247,.5);border-radius:50px;color:var(--neon);font-size:.85rem;margin-bottom:22px;background:rgba(168,85,247,.08)}
+.hero h1{font-size:clamp(2.2rem,6.5vw,4.4rem);line-height:1.12;margin-bottom:20px;font-weight:900}
+.hero p{color:var(--mut);font-size:clamp(1rem,2.2vw,1.25rem);max-width:560px;margin:0 auto 34px}
+.stats{display:flex;justify-content:center;gap:clamp(20px,6vw,60px);margin-top:56px;flex-wrap:wrap}
+.stats div{text-align:center}
+.stats strong{display:block;font-size:1.9rem;color:#fff;text-shadow:0 0 14px var(--p)}
+.stats span{color:var(--mut);font-size:.85rem}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid rgba(168,85,247,.25);border-radius:20px;padding:34px 28px;transition:.35s;position:relative}
+.card:hover{transform:translateY(-8px);border-color:var(--p);box-shadow:0 0 30px rgba(168,85,247,.35)}
+.ico{font-size:2.4rem;margin-bottom:14px;filter:drop-shadow(0 0 10px var(--p))}
+.card h3{margin-bottom:8px;font-size:1.3rem}
+.card p{color:var(--mut);font-size:.95rem}
+/* pricing */
+.bg2{background:var(--bg2)}
+.price{text-align:center}
+.price.pop{border-color:var(--p);box-shadow:0 0 34px rgba(168,85,247,.4)}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--p2),#c026d3);padding:4px 16px;border-radius:50px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.amt{font-size:2.6rem;font-weight:900;margin:12px 0;color:#fff;text-shadow:0 0 16px var(--p)}
+.amt small{font-size:.9rem;color:var(--mut);font-weight:400}
+.price ul{list-style:none;margin:18px 0 26px;text-align:left}
+.price li{padding:7px 0;color:var(--mut);border-bottom:1px solid rgba(168,85,247,.12);font-size:.93rem}
+.price li::before{content:"✦ ";color:var(--neon)}
+.note{text-align:center;color:var(--mut);font-size:.85rem;margin-top:26px}
+.calc{max-width:520px;margin:44px auto 0;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--p);border-radius:22px;padding:30px 26px;text-align:center;box-shadow:0 0 34px rgba(168,85,247,.3)}
+.calc h3{margin-bottom:18px}
+.calc label{display:block;text-align:left;color:var(--mut);font-size:.92rem;margin-bottom:16px}
+.calc select{width:100%;margin-top:6px;padding:12px;border-radius:12px;background:var(--bg);color:var(--tx);border:1px solid rgba(168,85,247,.45);font-size:1rem}
+.calc input[type=range]{width:100%;margin-top:10px;accent-color:var(--p)}
+.calc b{color:var(--neon)}
+.total{font-size:2.8rem;font-weight:900;margin:8px 0 20px;color:#fff;text-shadow:0 0 18px var(--p)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.vid{aspect-ratio:16/10;border-radius:18px;position:relative;overflow:hidden;border:1px solid rgba(168,85,247,.3);display:flex;align-items:flex-end;padding:16px;cursor:pointer;transition:.35s}
+.vid:nth-child(1){background:linear-gradient(135deg,#3b0764,#7c3aed)}
+.vid:nth-child(2){background:linear-gradient(135deg,#1e0a3c,#c026d3)}
+.vid:nth-child(3){background:linear-gradient(135deg,#0c0420,#6d28d9)}
+.vid:nth-child(4){background:linear-gradient(135deg,#4c1d95,#1e0a3c)}
+.vid:nth-child(5){background:linear-gradient(135deg,#581c87,#0c0420)}
+.vid:nth-child(6){background:linear-gradient(135deg,#2e1065,#a855f7)}
+.vid:hover{transform:scale(1.04);box-shadow:0 0 30px rgba(168,85,247,.55)}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1.5px solid var(--neon);display:grid;place-items:center;box-shadow:0 0 20px var(--p);transition:.3s}
+.vid:hover .play{transform:translate(-50%,-50%) scale(1.15)}
+.vid span{position:relative;font-size:.85rem;font-weight:600;text-shadow:0 1px 6px #000}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about p{color:var(--mut);margin-bottom:16px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feat div{background:var(--card);border:1px solid rgba(168,85,247,.25);border-radius:16px;padding:22px 16px;text-align:center;font-size:.9rem;color:var(--mut)}
+.feat b{display:block;font-size:1.5rem;color:var(--neon);text-shadow:0 0 12px var(--p)}
+/* contact */
+.contact{text-align:center}
+.box{max-width:560px;margin:0 auto;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--p);border-radius:24px;padding:44px 28px;box-shadow:0 0 40px rgba(168,85,247,.3)}
+.box p{color:var(--mut);margin-bottom:24px}
+.num{display:block;margin-top:18px;color:var(--neon);letter-spacing:1px}
+footer{text-align:center;padding:30px 20px;color:var(--mut);font-size:.85rem;border-top:1px solid rgba(168,85,247,.15)}
+/* floating wa */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--p2),var(--p));display:grid;place-items:center;font-size:1.6rem;box-shadow:0 0 24px var(--p);animation:pulse 2.4s infinite}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){
+ .burger{display:block}
+ .links{position:fixed;top:66px;left:0;right:0;flex-direction:column;background:rgba(7,4,13,.97);padding:26px;gap:20px;transform:translateY(-130%);transition:.4s;border-bottom:1px solid rgba(168,85,247,.3)}
+ .links.open{transform:none}
+ .about{grid-template-columns:1fr}
+ section{padding:70px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <nav>
+   <a href="#home" class="logo">SWIN <b>EDITS</b></a>
+   <button class="burger" id="burger" aria-label="Menü"><i></i><i></i><i></i></button>
+   <div class="links" id="links">
+    <a href="#hizmetler">Hizmetler</a>
+    <a href="#fiyatlar">Fiyatlar</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#iletisim">İletişim</a>
+    <a href="#" class="btn sm order">Sipariş Ver</a>
+   </div>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div>
+ <div class="wrap">
+  <span class="tag">✦ Profesyonel Video Edit Hizmetleri</span>
+  <h1>Hayalindeki Edit,<br><span class="grad">Profesyonel Dokunuş!</span></h1>
+  <p>Videolarına profesyonel dokunuş katıyoruz.</p>
+  <a href="#" class="btn pulse order">Hemen Sipariş Ver</a>
+  <div class="stats">
+   <div><strong>500+</strong><span>Tamamlanan Edit</span></div>
+   <div><strong>24-48s</strong><span>Hızlı Teslimat</span></div>
+   <div><strong>%100</strong><span>Memnuniyet</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="hizmetler">
+ <div class="wrap">
+  <h2>Hizmetlerimiz</h2>
+  <p class="sub">İçeriğin hangi platformda olursa olsun, yanında profesyonel bir ekip var.</p>
+  <div class="cards">
+   <div class="card rv"><div class="ico">🎵</div><h3>TikTok Editleri</h3><p>Dikkat çeken geçişler, ritme uyumlu kesimler ve trend efektlerle viral olmaya hazır kısa videolar.</p></div>
+   <div class="card rv"><div class="ico">▶️</div><h3>YouTube Editleri</h3><p>Akıcı kurgu, altyazı, ses düzenleme ve renk düzeltme ile izleyiciyi sonuna kadar tutan videolar.</p></div>
+   <div class="card rv"><div class="ico">🎬</div><h3>Özel Video Montajları</h3><p>Etkinlik, tanıtım, klip ve kişiye özel projeler için sinematik ve tamamen sana özel montajlar.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="fiyatlar" class="bg2">
+ <div class="wrap">
+  <h2>Fiyat <span>Listesi</span></h2>
+  <p class="sub">Şeffaf fiyatlar, sürpriz yok.</p>
+  <div class="cards">
+   <div class="card price rv">
+    <h3>TikTok Edit</h3>
+    <div class="amt">₺60<small> / 20 saniye</small></div>
+    <ul><li>30 saniye: ₺90</li><li>60 saniye: ₺180</li><li>90 saniye: ₺270</li><li>Trend geçiş ve efektler</li><li>Müzik senkronu</li><li>1 revize hakkı</li></ul>
+    <a href="#" class="btn ghost order">Sipariş Ver</a>
+   </div>
+   <div class="card price pop rv">
+    <span class="badge">EN ÇOK TERCİH EDİLEN</span>
+    <h3>YouTube Edit</h3>
+    <div class="amt">₺30<small> / 20 saniye</small></div>
+    <ul><li>30 saniye: ₺45</li><li>60 saniye: ₺90</li><li>90 saniye: ₺135</li><li>Altyazı ve ses düzenleme</li><li>Renk düzeltme</li><li>2 revize hakkı</li></ul>
+    <a href="#" class="btn order">Sipariş Ver</a>
+   </div>
+   <div class="card price rv">
+    <h3>Özel Montaj</h3>
+    <div class="amt">₺100<small> / 20 saniye</small></div>
+    <ul><li>30 saniye: ₺150</li><li>60 saniye: ₺300</li><li>90 saniye: ₺450</li><li>Sinematik efektler</li><li>Motion grafik</li><li>Sınırsız revize*</li></ul>
+    <a href="#" class="btn ghost order">Sipariş Ver</a>
+   </div>
+  </div>
+  <div class="calc rv"><h3>Fiyat Hesapla</h3><label>Hizmet<select id="cSrv"><option value="0">TikTok Edit</option><option value="1">YouTube Edit</option><option value="2">Özel Video Montajı</option></select></label><label>Video süresi: <b id="cSecTxt">60 sn</b><input type="range" id="cRange" min="20" max="600" step="5" value="60"></label><div class="total">₺<span id="cTotal">0</span></div><a href="#" class="btn order" id="calcBtn">Bu Fiyatla Sipariş Ver</a></div>
+  <p class="note">* Fiyatlar saniye başınadır; nihai teklif proje detayına göre WhatsApp'tan netleştirilir.</p>
+ </div>
+</section>
+
+<section id="galeri">
+ <div class="wrap">
+  <h2>Örnek <span>Editler</span></h2>
+  <p class="sub">Yaptığımız işlerden bazıları.</p>
+  <div class="gal">
+   <div class="vid rv"><div class="play">▶</div><span>TikTok · Trend Edit</span></div>
+   <div class="vid rv"><div class="play">▶</div><span>YouTube · Vlog</span></div>
+   <div class="vid rv"><div class="play">▶</div><span>Özel · Tanıtım Filmi</span></div>
+   <div class="vid rv"><div class="play">▶</div><span>TikTok · Velocity Edit</span></div>
+   <div class="vid rv"><div class="play">▶</div><span>YouTube · Oyun Videosu</span></div>
+   <div class="vid rv"><div class="play">▶</div><span>Özel · Sinematik Klip</span></div>
+  </div>
+  <p class="note">Daha fazla örnek için WhatsApp'tan bize yazabilirsin.</p>
+ </div>
+</section>
+
+<section id="hakkimizda" class="bg2">
+ <div class="wrap about">
+  <div class="rv">
+   <h2 style="text-align:left">Hakkımızda</h2>
+   <p>SWIN EDITS, içerik üreticilerinin ve markaların videolarını bir üst seviyeye taşımak için kurulmuş profesyonel bir video edit ekibidir.</p>
+   <p>Her projeye özel yaklaşır, senin tarzını ve hedef kitleni anlayıp gerçekten fark yaratan editler hazırlarız. Hızlı teslimat, yüksek kalite ve açık iletişim önceliğimizdir.</p>
+   <a href="#" class="btn order">Hemen Sipariş Ver</a>
+  </div>
+  <div class="feat rv">
+   <div><b>⚡</b>Hızlı Teslimat</div>
+   <div><b>🎯</b>Kişiye Özel</div>
+   <div><b>💎</b>Yüksek Kalite</div>
+   <div><b>💬</b>7/24 İletişim</div>
+  </div>
+ </div>
+</section>
+
+<section id="iletisim" class="contact">
+ <div class="wrap">
+  <h2>İletişim</h2>
+  <p class="sub">Sipariş ve sorular için en hızlı yol WhatsApp.</p>
+  <div class="box rv">
+   <p>Projeni anlat, sana en uygun teklifi hemen hazırlayalım.</p>
+   <a href="#" class="btn pulse order">WhatsApp'tan Sipariş Ver</a>
+   <span class="num">+90 506 306 75 10</span>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>© <span id="yr">2026</span> SWIN EDITS. Tüm hakları saklıdır.</footer>
+<a href="#" class="fab order" aria-label="WhatsApp ile sipariş ver">💬</a>
+
+<script>
+(function(){
+ var msg="Merhaba, SWIN EDITS üzerinden edit siparişi vermek istiyorum.";
+ var url="https://wa.me/905063067510?text="+encodeURIComponent(msg);
+ document.querySelectorAll(".order").forEach(function(a){
+  a.href=url;a.target="_blank";a.rel="noopener";
+ });
+ var b=document.getElementById("burger"),l=document.getElementById("links");
+ b.addEventListener("click",function(){b.classList.toggle("open");l.classList.toggle("open")});
+ l.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){b.classList.remove("open");l.classList.remove("open")})});
+ var R=[{n:"TikTok Edit",r:3,m:0},{n:"YouTube Edit",r:1.5,m:0},{n:"Özel Video Montajı",r:5,m:0}];
+ var cS=document.getElementById("cSrv"),cR=document.getElementById("cRange"),cB=document.getElementById("calcBtn");
+ function calc(){var s=R[cS.value],sec=+cR.value,t=Math.max(s.m,Math.round(s.r*sec));
+  document.getElementById("cSecTxt").textContent=sec>=60?Math.floor(sec/60)+" dk "+(sec%60?sec%60+" sn":""):sec+" sn";
+  document.getElementById("cTotal").textContent=t;
+  cB.href="https://wa.me/905063067510?text="+encodeURIComponent(msg+" Hizmet: "+s.n+", Süre: "+sec+" saniye, Tahmini fiyat: ₺"+t)}
+ cS.addEventListener("change",calc);cR.addEventListener("input",calc);calc();
+ document.getElementById("yr").textContent=new Date().getFullYear();
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+ document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
